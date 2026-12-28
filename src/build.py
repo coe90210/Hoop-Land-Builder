@@ -1,9 +1,9 @@
-"""Builds index.html, a single file that works offline. Run: python build.py"""
+"""Builds index.html, a single file that works offline. Run: python src/build.py"""
 import base64
 from pathlib import Path
 
-ROOT = Path(__file__).parent
-SRC = ROOT / "src"
+SRC = Path(__file__).resolve().parent
+ROOT = SRC.parent
 read = lambda name: (SRC / name).read_text(encoding="utf-8")
 data = lambda name, kind: f"data:{kind};base64," + base64.b64encode((SRC / name).read_bytes()).decode()
 
@@ -14,7 +14,7 @@ ICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0
 html = f"""<!DOCTYPE html>
 <!-- Hoop Land Builder. MIT License.
      Includes Source Sans 3 (SIL Open Font License 1.1) and icons from Lucide (ISC License).
-     Full license texts: LICENSE and THIRD_PARTY_LICENSES.md in the repository. -->
+     Full license texts: LICENSE and src/THIRD_PARTY_LICENSES.md in the repository. -->
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{ICON}"><title>Hoop Land Builder</title><style>{css}</style></head>
 <body><div id="root" style="display:contents"></div><div id="mod"></div><button id="mode" data-a="mode"></button><div id="toast" role="status"></div><input type="file" id="file" accept=".txt,.json" multiple hidden>
 <script>const TPL={read("template.json").replace("</", "<" + chr(92) + "/")};
