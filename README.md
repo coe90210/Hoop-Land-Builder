@@ -13,4 +13,4 @@ The builder is not perfect by any means, and is subject to change.
 Uploads are kept **Privately**, and are not shared. 
 
 # Credits
-Docs are written by coe90210; Source is written by Claude Opus 5.6
+Docs are written by coe90210; Source is written by Claude Opus 5.6. No doc ever written should be written by Claude. 
