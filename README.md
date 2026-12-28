@@ -1,12 +1,14 @@
 # Hoop Land Builder
 
-A roster, team and league editor for [Hoop Land](https://store.steampowered.com/app/2453660/Hoop_Land/) custom leagues. It is one HTML file that opens in your browser. There is nothing to install.
+A roster, team and league editor for [Hoop Land](https://store.steampowered.com/app/2453660/Hoop_Land/) custom leagues. It runs in your browser, with nothing to download or install.
+
+### [Open Hoop Land Builder](https://coe90210.github.io/hoop-land-builder/)
 
 ![Teams grouped by division](docs/teams.png)
 
 ## Quick start
 
-1. Download [`index.html`](index.html) and double-click it.
+1. Open [Hoop Land Builder](https://coe90210.github.io/hoop-land-builder/).
 2. Export a custom league from Hoop Land.
 3. Drop the `.txt` or `.json` file onto the opening screen, or paste a link to it.
 4. Make your changes.
@@ -76,6 +78,10 @@ These are estimates worked out from exported files, not Hoop Land's own formulas
 - **Export As** opens a save window in Chrome and Edge. Other browsers save to your downloads folder.
 - Some settings are stored as plain numbers in the export. A few labels, such as coach styles and facility names, are best guesses. Corrections are welcome.
 - Hair style IDs match the game, but the small portraits use a generic haircut.
+
+## Using it offline
+
+The whole tool is one file. Download [`index.html`](index.html) and double-click it.
 
 ## Building from source
 
