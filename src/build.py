@@ -7,7 +7,7 @@ ROOT = SRC.parent
 read = lambda name: (SRC / name).read_text(encoding="utf-8")
 data = lambda name, kind: f"data:{kind};base64," + base64.b64encode((SRC / name).read_bytes()).decode()
 
-css = read("style.css").replace("{{FONT}}", data("source-sans-3.woff2", "font/woff2")).replace("{{BACKGROUND}}", data("background.svg", "image/svg+xml"))
+css = read("style.css").replace("{{FONT}}", data("source-sans-3.woff2", "font/woff2")).replace("{{BACKGROUND}}", data("background.webp", "image/webp"))
 ICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath fill='%23e57028' "
         "d='M4 0h4v1h2v1h1v2h1v4h-1v2h-1v1H8v1H4v-1H2v-1H1V8H0V4h1V2h1V1h2z'/%3E%3Cpath fill='%2346211f' d='M5.5 0h1v12h-1zM0 5.5h12v1H0z'/%3E%3C/svg%3E")
 
