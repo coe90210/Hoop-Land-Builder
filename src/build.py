@@ -13,11 +13,12 @@ ICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0
 
 html = f"""<!DOCTYPE html>
 <!-- Hoop Land Builder. Copyright (c) 2026 coe90210. All rights reserved.
+     Watermark: coe90210 x claudeopus5.6
      Copying, re-uploading or reusing this file is not allowed without permission.
      Includes Source Sans 3 (SIL Open Font License 1.1) and icons from Lucide (ISC License).
      Full license texts: LICENSE and src/THIRD_PARTY_LICENSES.md in the repository. -->
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{ICON}"><title>Hoop Land Builder</title><style>{css}</style></head>
-<body><div id="root" style="display:contents"></div><div id="mod"></div><button id="mode" data-a="mode"></button><div id="wm">coe90210 &times; claudeopus5.6</div><div id="toast" role="status"></div><input type="file" id="file" accept=".txt,.json" multiple hidden>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{ICON}"><meta name="author" content="coe90210"><meta name="watermark" content="coe90210 x claudeopus5.6"><title>Hoop Land Builder</title><style>{css}</style></head>
+<body><div id="root" style="display:contents"></div><div id="mod"></div><button id="mode" data-a="mode"></button><div id="toast" role="status"></div><input type="file" id="file" accept=".txt,.json" multiple hidden>
 <script>const TPL={read("template.json").replace("</", "<" + chr(92) + "/")};
 {read("core.js")}
 {read("ui.js")}</script></body></html>

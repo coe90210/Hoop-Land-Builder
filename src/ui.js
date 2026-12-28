@@ -1,3 +1,4 @@
+/* Hoop Land Builder | watermark: coe90210 x claudeopus5.6 | (c) 2026 coe90210, all rights reserved */
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let fileName="",sel="TM",ttab="roster",ptab="skills",gtab="",sortBy="skill",posF="",open=null,picked=new Set(),query="",undo=[],redo=[],D=null,M=null,dirty=false;
 const hx=c=>/^[0-9a-f]{6}$/i.test(c||"")?"#"+c:"#888888",ft=h=>Math.floor(h/12)+"'"+h%12,star=p=>(p/2)+"★";
@@ -327,3 +328,4 @@ document.addEventListener("dragover",e=>{e.preventDefault();$(".dz")?.classList.
 document.addEventListener("drop",e=>{e.preventDefault();if(e.dataTransfer.files.length)take([...e.dataTransfer.files],"open")});
 window.addEventListener("beforeunload",e=>{if(dirty)e.preventDefault()});
 render();recall().then(v=>{if(v&&!L)$("#resume").innerHTML=`<button data-a="resume"><span class="mute small">Continue where you left off</span><b>${esc(v.fileName)}</b><span class="mute small">Last edited ${new Date(v.at).toLocaleString()}</span></button>`});
+/* watermark: coe90210 x claudeopus5.6 */

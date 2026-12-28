@@ -1,3 +1,4 @@
+/* Hoop Land Builder | watermark: coe90210 x claudeopus5.6 | (c) 2026 coe90210, all rights reserved */
 "use strict";
 const SK=["LAY","DNK","INS","MID","TPT","FTS","DRB","PAS","ORE","DRE","STL","BLK"],PH=["SPD","STR","STM"];
 const SKN={LAY:"Layup",DNK:"Dunk",INS:"Inside",MID:"Mid-range",TPT:"Three-point",FTS:"Free throw",DRB:"Dribbling",PAS:"Passing",ORE:"Off. rebound",DRE:"Def. rebound",STL:"Stealing",BLK:"Blocking",SPD:"Speed",STR:"Strength",STM:"Stamina"};
@@ -189,3 +190,4 @@ function exportText(){for(const k in LOCKED)if(JSON.stringify(L[k])!==LOCKED[k])
  L.teams.forEach(t=>{t.roster.forEach(p=>p.tid=t.id);fixLineup(t)});return(BOM?"\uFEFF":"")+JSON.stringify(L)}
 function problems(){const o=[],seen=new Set();for(const p of allPlayers()){if(seen.has(p.id))o.push("Two players share ID "+p.id);seen.add(p.id)}
  for(const t of L.teams){const n=t.roster.length;if(n<5)o.push(`${tname(t)} has only ${n} player${n===1?"":"s"}; a team needs at least 5.`);const m={};t.roster.forEach(p=>m[p.num]=(m[p.num]||0)+1);const d=Object.keys(m).filter(k=>m[k]>1);if(d.length)o.push(`${tname(t)} has more than one #${d.join(", #")}.`)}return o}
+/* watermark: coe90210 x claudeopus5.6 */

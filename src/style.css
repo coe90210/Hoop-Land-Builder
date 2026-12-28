@@ -1,3 +1,4 @@
+/* Hoop Land Builder | watermark: coe90210 x claudeopus5.6 | (c) 2026 coe90210, all rights reserved */
 @font-face{font-family:"Source Sans 3";src:url({{FONT}}) format("woff2");font-weight:200 900;font-display:block}
 :root{color-scheme:light;--bg:#fff;--panel:#fff;--panel2:#f5f6f7;--ink:#1d2025;--mute:#5c636d;--line:#dcdfe3;--navy:#23272e;--red:#c8102e;--head:#23272e;--org:#c8102e;--orgink:#fff;--good:#1e7a37;--bad:#b00d27;--sel:#fdf0f2;--shadow:0 10px 36px #1d202533;--c:#c8102e;--ci:#fff}
 
@@ -132,5 +133,3 @@ main#home::before{content:"";position:absolute;inset:0;background:linear-gradien
 #resume button{display:grid;width:100%;text-align:left;margin-top:16px;padding:10px 14px;white-space:normal;overflow-wrap:anywhere;font-weight:400}#resume button b{font-size:16px}
 .small-m{max-width:520px}.thanks{display:flex;gap:18px;align-items:center}.thanks>svg{width:68px;flex:none}.thanks p{margin:6px 0 0}
 @media(max-width:760px){#home #drop{margin:16px auto;padding:20px 18px}main#home::before{background:#061a40a6}}
-
-#wm{position:fixed;left:48px;bottom:13px;z-index:3;font-size:13px;line-height:1;font-weight:600;color:var(--mute);background:color-mix(in srgb,var(--bg) 82%,transparent);padding:5px 9px;border-radius:20px;pointer-events:none;user-select:none}
