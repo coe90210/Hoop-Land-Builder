@@ -32,15 +32,31 @@ let barC="";function tint(){const h=$("header"),t=team(),c=t?hx(t.teamColors[0])
 // Icons from Lucide (lucide.dev, ISC license)
 const LUC={"back":`<path d="m12 19-7-7 7-7" /><path d="M19 12H5" />`,"prev":`<path d="m15 18-6-6 6-6" />`,"next":`<path d="m9 18 6-6-6-6" />`,"moon":`<path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />`,"sun":`<circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" />`,"TM": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" />", "PL": "<path d=\"M18 21a8 8 0 0 0-16 0\" /> <circle cx=\"10\" cy=\"8\" r=\"5\" /> <path d=\"M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3\" />", "CO": "<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" /> <path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" /> <path d=\"M12 11h4\" /> <path d=\"M12 16h4\" /> <path d=\"M8 11h.01\" /> <path d=\"M8 16h.01\" />", "LG": "<path d=\"M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2\" /> <path d=\"M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2\" /> <path d=\"M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3\" /> <path d=\"M4 22h16\" /> <path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\" /> <path d=\"M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3\" />", "ST": "<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />", "undo": "<path d=\"M9 14 4 9l5-5\" /> <path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11\" />", "redo": "<path d=\"m15 14 5-5-5-5\" /> <path d=\"M20 9H9.5A5.5 5.5 0 0 0 4 14.5 5.5 5.5 0 0 0 9.5 20H13\" />", "add": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /> <path d=\"M9 12h6\" /> <path d=\"M12 9v6\" />"};
 const luc=(k,z=24)=>`<svg class="luc" width="${z}" height="${z}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${LUC[k]}</svg>`;
-// Team icons. Images are kept in memory so redrawing the page never downloads them again.
-const PICS=new Map();
+// Team icons. Each one is downloaded once, then every page draws it from memory, so moving around never uses the network.
+const PICS=new Map(),picQ=[];let picBusy=0;
 function picUrl(u){u=(u||"").trim();if(!/^https?:\/\//i.test(u))return"";try{const x=new URL(u);if(/(^|\.)dropbox\.com$/.test(x.hostname)){x.searchParams.delete("dl");x.searchParams.set("raw","1")}return x.href}catch(e){return""}}
 const ballSvg=(a,b,n="Basketball")=>`<svg viewBox="0 0 12 12" shape-rendering="crispEdges" role="img" aria-label="${esc(n)}"><path fill="${a}" d="M4 0h4v1h2v1h1v2h1v4h-1v2h-1v1H8v1H4v-1H2v-1H1V8H0V4h1V2h1V1h2z"/><path fill="${b}" d="M5.5 0h1v12h-1zM0 5.5h12v1H0zM2 2h1v2H2zM3 4h1v4H3zM2 8h1v2H2zM9 2h1v2H9zM8 4h1v4H8zM9 8h1v2H9z"/></svg>`;
-function picLoad(u){const im=new Image(),e={im,src:u,bad:false};PICS.set(u,e);im.referrerPolicy="no-referrer";
- im.onload=()=>paintPics(u);im.onerror=()=>{if(e.src===u&&u.includes("www.dropbox.com")){e.src=u.replace("www.dropbox.com","dl.dropboxusercontent.com");im.src=e.src}else{e.bad=true;paintPics(u)}};im.src=u}
-function picHtml(u,n){const e=PICS.get(u);return e&&e.im.complete&&e.im.naturalWidth?`<img src="${esc(e.src)}" alt="${esc(n||"Team")} logo" referrerpolicy="no-referrer">`:""}
-function paintPics(u){document.querySelectorAll(".logo[data-u]").forEach(n=>{if(n.dataset.u!==u)return;const h=picHtml(u,n.dataset.n);if(h){n.innerHTML=h;n.classList.add("got")}else n.classList.remove("wait")})}
-function badge(t,k=""){const u=picUrl(t.logoURL);if(u&&!PICS.has(u))picLoad(u);const nm=tname(t),h=u&&picHtml(u,nm),wait=u&&!h&&!PICS.get(u).bad;return`<span class="logo ${k}${wait?" wait":""}" data-n="${esc(nm)}" ${u?`data-u="${esc(u)}"`:""}>${h||ballSvg(hx(t.teamColors[0]),hx(t.teamColors[1]),nm+" logo")}</span>`}
+function picAsk(u,first){let e=PICS.get(u);if(!e){PICS.set(u,e={pic:null,bad:false,tries:0});first?picQ.unshift(u):picQ.push(u);picNext()}return e}
+// A few at a time, so a slow connection isn't asked for all of them at once
+function picNext(){while(picBusy<4&&picQ.length)picGet(picQ.shift())}
+function picGet(u){const e=PICS.get(u),im=new Image();let held=true;picBusy++;
+ const free=()=>{if(held){held=false;picBusy--;picNext()}},slow=setTimeout(free,15000);im.referrerPolicy="no-referrer";im.decoding="async";
+ im.onload=()=>{clearTimeout(slow);try{e.pic=picKeep(im);e.bad=false}catch(x){e.bad=true}free();paintPics(u)};
+ im.onerror=()=>{clearTimeout(slow);const n=e.tries++;free();if(n<4)setTimeout(()=>{picQ.push(u);picNext()},[0,2000,6000,15000][n]);else{e.bad=true;paintPics(u)}};
+ im.src=e.tries%2?u.replace("//www.dropbox.com","//dl.dropboxusercontent.com"):u}
+addEventListener("online",()=>{PICS.forEach((e,u)=>{if(e.bad){e.bad=false;e.tries=0;picQ.push(u)}});picNext()});
+// Keeps a copy no bigger than needed, halving step by step so small icons stay smooth
+function picKeep(im){let w=im.naturalWidth||256,h=im.naturalHeight||256,src=im;const k=Math.min(1,352/Math.max(w,h)),W=Math.max(1,Math.round(w*k)),H=Math.max(1,Math.round(h*k));
+ for(;;){w=Math.max(W,Math.ceil(w/2));h=Math.max(H,Math.ceil(h/2));src=picDraw(src,w,h);if(w===W&&h===H)return src}}
+function picDraw(src,w,h){const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(src,0,0,w,h);return c}
+function picPut(n,fresh){const e=PICS.get(n.dataset.u);if(!e)return;if(!e.pic){if(e.bad)n.classList.remove("wait");return}
+ const m=e.pic,box=(n.classList.contains("xl")?112:n.classList.contains("s")?26:46)*Math.min(3,Math.max(1,window.devicePixelRatio||1)),k=Math.min(1,box/Math.max(m.width,m.height));let c=m,w=m.width,h=m.height;const W=Math.max(1,Math.round(w*k)),H=Math.max(1,Math.round(h*k));
+ do{w=Math.max(W,Math.ceil(w/2));h=Math.max(H,Math.ceil(h/2));c=picDraw(c,w,h)}while(w!==W||h!==H);
+ c.setAttribute("role","img");c.setAttribute("aria-label",(n.dataset.n||"Team")+" logo");n.replaceChildren(c);n.classList.remove("wait");n.classList.toggle("got",!!fresh);n.dataset.ok=1}
+function paintPics(u){document.querySelectorAll(".logo[data-u]:not([data-ok])").forEach(n=>{if(!u||n.dataset.u===u)picPut(n,!!u)})}
+// Fills in icons as soon as a page is built, before it is shown
+new MutationObserver(()=>paintPics()).observe(document.body,{childList:true,subtree:true});
+function badge(t,k=""){const u=picUrl(t.logoURL),e=u&&picAsk(u,true),nm=tname(t);return`<span class="logo ${k}${e&&!e.pic&&!e.bad?" wait":""}" data-n="${esc(nm)}" ${u?`data-u="${esc(u)}"`:""}>${ballSvg(hx(t.teamColors[0]),hx(t.teamColors[1]),nm+" logo")}</span>`}
 const seg=(a,list,cur,lab)=>`<div class="tabs" role="tablist" aria-label="${lab}">${list.map(([v,n,c])=>`<button role="tab" aria-selected="${v===cur}" class="${v===cur?"on":""}" data-a="${a}" data-v="${v}">${n}${c!=null?` <span class="cnt">${c}</span>`:""}</button>`).join("")}</div>`;
 
 function render(){
@@ -52,10 +68,10 @@ function render(){
  <button class="pri" data-a="export">Export</button></header>
  <div id="app"><main id="main"></main><div id="dw" style="display:contents"></div></div>`;
  tint();main();$("#main").scrollTop=keep;drawer(had)}
-function landing(){return`<header>${HOME()}</header><main id="home"><div class="pic" role="img" aria-label="Darkened screenshot of the Builder showing a team roster and one player's skills"></div><div id="drop"><h2>Open your Hoop Land league</h2><p>Export a custom league from the game, then bring it here.</p>
+function landing(){return`<header>${HOME()}</header><main id="home"><div class="pic" role="img" aria-label="Darkened screenshot of the Builder showing a team roster and one player's skills"></div><div class="hs"><div id="drop"><h2>Open your Hoop Land league</h2><p>Export a custom league from the game, then bring it here.</p>
  <button class="dz" data-a="open"><b>Drop the .txt or .json file here</b><span class="mute">or click to choose it</span></button>
  <form id="urlf"><label class="f" for="url">Or paste a link to it</label><div class="row" style="flex-wrap:nowrap"><input id="url" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://www.dropbox.com/..." style="flex:1"><button class="pri">Open link</button></div><div id="urlmsg" role="status"></div></form><div id="resume"></div>
- <p class="mute small" style="margin-bottom:0">Your league stays on your computer.</p></div></main>`}
+ <p class="mute small" style="margin-bottom:0">Your league stays on your computer.</p></div></div></main>`}
 // Refreshes the small summary under a team's name after any edit
 function side(){const e=$("#tsum"),t=team();if(e&&t)e.innerHTML=tsum(t)}
 function tsum(t){const s=strength(t.roster,t.startingLineup),R=leagueRef(t.id);return t.roster.length?`Ranked <b>#${rankOf(s,R)}</b> of ${R.all.length+1}, strength <b>${s.toFixed(1)}</b>, ${t.roster.length} players`:"No players yet"}
@@ -276,7 +292,7 @@ const act={
 function eachPicked(f){poolOf(sel).forEach(p=>picked.has(p.id)&&f(p))}
 function sync(p){refreshRow(p);drawer();side();redoms()}
 function redoms(){const t=team();if(t&&$("#dom")&&!(D&&D.touched)){D=null;$("#dom").outerHTML=domCard(t)}}
-function start(txt,name){try{loadText(txt)}catch(e){toast(e instanceof SyntaxError?"That file isn't a readable Hoop Land export":"That file has no teams in it. Export a custom league from Hoop Land.");return}atHome=false;fileName=name;undo=[];redo=[];sel="TM";ttab="roster";query="";open=null;D=null;picked.clear();dirty=false;render();enter();toast(`Loaded ${L.teams.length} teams and ${CTX.n} players`)}
+function start(txt,name){try{loadText(txt)}catch(e){toast(e instanceof SyntaxError?"That file isn't a readable Hoop Land export":"That file has no teams in it. Export a custom league from Hoop Land.");return}atHome=false;fileName=name;undo=[];redo=[];sel="TM";ttab="roster";query="";open=null;D=null;picked.clear();dirty=false;render();enter();L.teams.forEach(t=>{const u=picUrl(t.logoURL);if(u)picAsk(u)});toast(`Loaded ${L.teams.length} teams and ${CTX.n} players`)}
 const okLose=()=>!(L&&dirty)||confirm("Open this league? Changes you haven't exported will be lost.");
 async function take(files,m){for(const f of files){const txt=await f.text();if(m==="merge"&&L){let o;try{o=JSON.parse(txt.replace(/^\uFEFF/,""))}catch(e){toast("Couldn't read "+f.name);continue}if(!Array.isArray(o.teams)||!o.teams.length||!Array.isArray(o.teams[0].roster)){toast("No teams found in "+f.name);continue}mark();const n=mergeTeams(o);buildCtx();render();toast(n+" teams added from "+f.name)}else{if(!okLose())return;start(txt,f.name);return}}}
 document.addEventListener("click",e=>{const mn=$("details.menu[open]");if(mn&&!e.target.closest("summary"))mn.open=false;const b=e.target.closest('button,[role="button"]');if(!b)return;const d=b.dataset;
