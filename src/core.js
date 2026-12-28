@@ -119,7 +119,9 @@ function buildCtx(){const all=allPlayers();const cnt=f=>{const m={};all.forEach(
 
 // ---------- generation
 function defaultGen(){const w=(keys,m)=>{const t=sum(keys.map(k=>m[k]||0));return Object.fromEntries(keys.map(k=>[k,t?Math.round(100*(m[k]||0)/t):Math.round(100/keys.length)]))};
- return{size:CTX.size,mode:"add",ageMin:CTX.ages[0],ageMax:CTX.ages[1],src:"skill",lvMin:3,lvMax:7,dom:50,edges:{},skin:w(SKIN,CTX.skin),hairC:w(HAIRC.map(h=>h[0]),CTX.hairC),natural:true,hair:"",beard:10,ht:0,pot:"auto",gear:"league",phys:CTX.physOn,badges:true,gender:(L.meta&&L.meta.gender)===1?1:0,seed:newSeed(),names:"",tier:true}}
+ return{size:CTX.size,mode:"add",ageMin:CTX.ages[0],ageMax:CTX.ages[1],src:"skill",lvMin:3,lvMax:7,dom:50,edges:{},skin:w(SKIN,CTX.skin),hairC:w(HAIRC.map(h=>h[0]),CTX.hairC),natural:true,hair:"",beard:10,ht:0,htMin:0,htMax:0,pot:"auto",gear:"league",phys:CTX.physOn,badges:true,gender:(L.meta&&L.meta.gender)===1?1:0,seed:newSeed(),names:"",tier:true}}
+// Keeps a height inside the chosen range. Anyone outside is placed by position, so guards stay shorter than centers
+function htIn(h,a,b,pos,z){if(!a&&!b)return h;let lo=a||b-4,hi=b||a+4;if(lo>hi)[lo,hi]=[hi,lo];if((!a||h>=lo)&&(!b||h<=hi))return h;return clamp(Math.round(lo+clamp(pos/8*.8+.1+z*.12,0,1)*(hi-lo)),60,95)}
 function hairPool(txt){const o=[];(txt||"").split(/[,\s]+/).forEach(x=>{const m=x.match(/^(\d{1,4})(?:-(\d{1,4}))?$/);if(m)for(let i=+m[1];i<=Math.min(+(m[2]||m[1]),999);i++)o.push(String(i).padStart(4,"0"))});return o.length?o:CTX.hair}
 function rollLook(R,g){const keys=Object.keys(g.skin),skin=sum(keys.map(k=>+g.skin[k]))?R.wt(keys,keys.map(k=>+g.skin[k])):R.pick(SKIN);
  let hk=Object.keys(g.hairC).filter(k=>+g.hairC[k]>0);const dark=["7A444A","5E3643","472D3C"].includes(skin);
@@ -135,7 +137,7 @@ const FLAT=.9;
 function makePlayer(R,g,o={}){const p=conform(TPL.player,CTX.sample);p.accessories=clone(TPL.player.accessories);p.suits=clone(TPL.player.suits);p.minutes=[0,0,0,0,0,0];
  const pos=o.pos??R.int(0,8);p.pos=pos;p.league=CTX.league;p.gender=g.gender;p.regressionAge=32;
  p.fn=o.fn??R.pick(g.gender===1?FNF:FNM);p.ln=o.ln??R.pick(LN);p.age=o.age??R.int(Math.min(g.ageMin,g.ageMax),Math.max(g.ageMin,g.ageMax));
- p.ht=o.ht??clamp(Math.round([73,75,76,77,78,79,81,82,83][pos]+R.g()*1.3+(+g.ht||0)-(g.gender===1?5:0)),60,95);p.wt=o.wt??Math.round((p.ht-60)*8.2+60+pos*3+R.g()*9);
+ const hz=R.g();p.ht=o.ht??htIn(clamp(Math.round([73,75,76,77,78,79,81,82,83][pos]+hz*1.3+(+g.ht||0)-(g.gender===1?5:0)),60,95),+g.htMin,+g.htMax,pos,hz);p.wt=o.wt??Math.round((p.ht-60)*8.2+60+pos*3+R.g()*9);
  const loc=CTX.locs.length?R.pick(CTX.locs):["US",3508,-10665];p.ctry=loc[0];p.loc={x:loc[1],y:loc[2]};
  p.yrs=CTX.noYrs?0:L.leagueType===1?clamp(p.age-18,0,3):Math.max(0,p.age-20);
  const ar=Object.keys(ARC).filter(k=>pos>=ARC[k][2][0]&&pos<=ARC[k][2][1]);p.pri=+(o.arc??R.pick(ar));p.sec=+R.pick(ar.filter(k=>+k!==p.pri));
