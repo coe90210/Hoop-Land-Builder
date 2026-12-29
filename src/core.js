@@ -97,6 +97,11 @@ function fitTeam(r,edges,target,ids){if(!r.length)return;const E={};for(const g 
  const app=sh=>{const f=Math.exp(sh);r.forEach((p,i)=>SK.forEach((s,j)=>{const [c,m]=base[i][s],x=Math.max(.6,c+E[s]),v=clamp(Math.floor((f<1?x*f:x+(f-1)*2.9*Math.sqrt(x))+hash(i,j)*.999),1,20);p.attributes[s]=[v,clamp(Math.max(v,Math.round(f<1?m*f:m+v-c)),1,20)]}))};
  let a=-3.2,b=3.2;for(let k=0;k<30;k++){const m=(a+b)/2;app(m);strength(r,ids)<target?a=m:b=m}
  app(a);const da=Math.abs(strength(r,ids)-target);if(!Object.values(E).some(Boolean)&&Math.abs(a)<.004){r.forEach((p,i)=>p.attributes=clone(base[i]));return}app(b);if(da<Math.abs(strength(r,ids)-target))app(a);r.forEach(bumpPot)}
+// Moves one group of skills, such as Rebounding, to a new team average and leaves the rest alone
+function fitGroup(r,g,target){if(!r.length||Math.abs(groupAvg(r,g)-target)<.05)return;const S=GR[g],base=r.map(p=>clone(p.attributes));
+ const app=sh=>{const f=Math.exp(sh);r.forEach((p,i)=>S.forEach((s,j)=>{const [c,m]=base[i][s],x=Math.max(.6,c),v=clamp(Math.floor((f<1?x*f:x+(f-1)*2.9*Math.sqrt(x))+hash(i,j)*.999),1,20);p.attributes[s]=[v,clamp(Math.max(v,Math.round(f<1?m*f:m+v-c)),1,20)]}))};
+ let a=-3.6,b=3.6;for(let k=0;k<30;k++){const m=(a+b)/2;app(m);groupAvg(r,g)<target?a=m:b=m}
+ app(a);const da=Math.abs(groupAvg(r,g)-target);app(b);if(da<Math.abs(groupAvg(r,g)-target))app(a);r.forEach(bumpPot)}
 function fixLineup(t,auto){const ids=new Set(t.roster.map(p=>p.id));let s=auto?[]:(t.startingLineup||[]).filter(i=>ids.has(i));
  if(s.length<5||auto){const left=t.roster.filter(p=>!s.includes(p.id));
   if(auto)s=bestFive(t.roster).map(p=>p.id);
