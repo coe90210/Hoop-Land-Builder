@@ -21,7 +21,8 @@ html = f"""<!DOCTYPE html>
 <body><div id="root" style="display:contents"></div><div id="mod"></div><button id="mode" data-a="mode"></button><div id="toast" role="status"></div><input type="file" id="file" accept=".txt,.json" multiple hidden>
 <script>const TPL={read("template.json").replace("</", "<" + chr(92) + "/")};
 {read("core.js")}
-{read("ui.js")}</script></body></html>
+{read("ui.js")}
+{read("court.js")}</script></body></html>
 """
 (ROOT / "index.html").write_text(html, encoding="utf-8", newline="\n")
 print(f"Wrote index.html ({len(html) // 1024} KB)")
