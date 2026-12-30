@@ -155,8 +155,3 @@ header button.home:not(.pri){width:auto;display:flex;align-items:center;gap:9px;
 @media(max-width:560px){.dr{grid-template-columns:84px 1fr 78px;gap:10px}}
 @media(max-width:380px){header{gap:4px}header button.home:not(.pri){gap:5px}.home svg{width:28px;height:28px}.word{font-size:13px}header .ic{padding:8px 6px}header button.pri,.menu summary{padding-left:8px;padding-right:8px;font-size:14px}}
 .modal>.b .far{order:-1;margin-right:auto}
-.cv{position:sticky;top:0;z-index:3;padding:12px 0 10px;background:var(--bg)}.cv canvas{display:block;width:100%;max-width:760px;margin:0 auto;height:auto;aspect-ratio:2/1;border-radius:7px;box-shadow:0 1px 5px #0005}
-.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:0 14px;align-items:start}.cg .card{min-width:0}
-.cr{display:flex;flex-wrap:wrap;gap:7px 10px;align-items:center;padding:7px 0}.cr+.cr{border-top:1px solid var(--line)}.cr>span:first-child{flex:1 1 130px}.cr select{padding:4px 8px}.cs{display:flex;gap:5px;align-items:center}.cs .sw{width:25px;height:25px;min-height:0;box-shadow:inset 0 0 0 1px #8886}.cs .sw[aria-pressed=true]{outline:3px solid var(--org);outline-offset:1px}
-.ctx{margin-top:10px}#cform .fields{margin-top:10px}
-@media(max-width:560px){.cv{padding:8px 0}}

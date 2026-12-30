@@ -22,7 +22,7 @@ html = f"""<!DOCTYPE html>
 <script>const TPL={read("template.json").replace("</", "<" + chr(92) + "/")};
 {read("core.js")}
 {read("ui.js")}
-{read("court.js")}</script></body></html>
+{read("players.js")}</script></body></html>
 """
 (ROOT / "index.html").write_text(html, encoding="utf-8", newline="\n")
 print(f"Wrote index.html ({len(html) // 1024} KB)")
